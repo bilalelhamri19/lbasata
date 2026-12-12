@@ -1,6 +1,6 @@
 import { INITIAL_ARTICLES, INITIAL_CATEGORIES } from '../data/initialData';
 
-const ARTICLES_KEY = 'albasata_articles_v1';
+const ARTICLES_KEY = 'albasata_articles_v2';
 const CATEGORIES_KEY = 'albasata_categories_v1';
 const NEWSLETTER_KEY = 'albasata_newsletter_v1';
 
