@@ -1,0 +1,329 @@
+/* Hero Section */
+.hero {
+  padding: 64px 0 88px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero__brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.hero__dot {
+  color: var(--border-light);
+}
+
+.hero__slogan {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.hero__title {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.hero__desc {
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 34px;
+  line-height: 1.85;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__image-frame {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-subtle);
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__caption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+/* Featured Section */
+.featured-section {
+  padding: 80px 0;
+}
+
+.featured-section__eyebrow {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  padding: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.featured-card__image-wrap {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 16 / 10;
+}
+
+.featured-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.featured-card:hover .featured-card__image {
+  transform: scale(1.03);
+}
+
+.featured-card__badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  margin-bottom: 14px;
+}
+
+.featured-card__title {
+  font-size: 1.75rem;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.featured-card__title a:hover {
+  color: var(--accent);
+}
+
+.featured-card__excerpt {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.featured-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Asymmetric Latest Grid */
+.latest-section {
+  padding: 40px 0 88px;
+}
+
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.asymmetric-grid__side {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+}
+
+/* Topics / Categories */
+.topics-section {
+  padding: 40px 0 88px;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.topic-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.topic-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.topic-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.topic-card__icon {
+  color: var(--accent);
+}
+
+.topic-card__arrow {
+  color: var(--text-secondary);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.topic-card:hover .topic-card__arrow {
+  color: var(--accent);
+  transform: translateX(-4px);
+}
+
+.topic-card__title {
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+}
+
+.topic-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Quranic Reflection Section */
+.quran-section {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 96px 0;
+  text-align: center;
+}
+
+.quran-section__inner {
+  max-width: 760px;
+}
+
+.quran-section__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.quran-section__verse {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-on-dark);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.quran-section__reflection {
+  color: var(--text-muted-on-dark);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.quran-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 4px;
+}
+
+.quran-section__link:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Inspirational Quote Section */
+.quote-section {
+  padding: 88px 0;
+  text-align: center;
+}
+
+.quote-section__inner {
+  max-width: 720px;
+}
+
+.quote-section__icon {
+  color: var(--accent);
+  margin: 0 auto 20px;
+}
+
+.quote-section__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.quote-section__author {
+  font-style: normal;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 960px) {
+  .hero__inner,
+  .featured-card,
+  .asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero {
+    padding: 40px 0 64px;
+  }
+  .featured-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .asymmetric-grid__side {
+    grid-template-columns: 1fr;
+  }
+}

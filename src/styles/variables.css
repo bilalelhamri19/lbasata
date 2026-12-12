@@ -1,0 +1,37 @@
+:root {
+  /* Color Palette */
+  --bg-primary: #F8F6F1;
+  --bg-secondary: #EEEAE2;
+  --bg-surface: #FFFFFF;
+  --bg-dark: #25231F;
+  --text-primary: #25231F;
+  --text-secondary: #77736B;
+  --text-on-dark: #F8F6F1;
+  --text-muted-on-dark: #C2BDB4;
+  --accent: #A68A64;
+  --accent-hover: #8E7350;
+  --border-light: #E2DDD3;
+  --border-dark: #3B3832;
+
+  /* Typography */
+  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  --font-english: 'Inter', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --reading-max: 740px;
+  --nav-height: 76px;
+
+  /* Subtle Radii (Editorial, not overly rounded) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px rgba(37, 35, 31, 0.04);
+  --shadow-hover: 0 12px 32px rgba(37, 35, 31, 0.08);
+}

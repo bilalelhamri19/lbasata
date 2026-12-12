@@ -1,0 +1,27 @@
+.about-manifesto {
+  padding: 64px 0 88px;
+}
+
+.about-manifesto__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+  line-height: 1.65;
+  color: var(--text-primary);
+  border-right: 3px solid var(--accent);
+  padding-right: 24px;
+  margin-bottom: 40px;
+}
+
+.about-manifesto__body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 1.1rem;
+  line-height: 1.95;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.about-manifesto__cta {
+  padding-top: 12px;
+}
