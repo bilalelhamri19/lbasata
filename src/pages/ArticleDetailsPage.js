@@ -11,6 +11,7 @@ import {
   List,
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 import ArticleCard from '../components/ArticleCard/ArticleCard';
 import './ArticleDetailsPage.css';
 
@@ -25,6 +26,8 @@ export default function ArticleDetailsPage() {
 
   const articleIndex = publishedArticles.findIndex((a) => a.slug === slug);
   const article = articleIndex >= 0 ? publishedArticles[articleIndex] : null;
+
+  usePageMeta(article?.title, article?.excerpt);
 
   const category = article
     ? categories.find((c) => c.id === article.categoryId)

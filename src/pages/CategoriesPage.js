@@ -2,8 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function CategoriesPage() {
+  usePageMeta('التصنيفات', 'سبعة مسارات معرفية وروحية تجمع بين الوعي، علم النفس، وفهم الذات.');
   const { categories, publishedArticles, loading } = useContent();
 
   if (loading) {

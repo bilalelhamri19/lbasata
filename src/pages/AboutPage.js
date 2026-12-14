@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Newsletter from '../components/Newsletter/Newsletter';
+import { usePageMeta } from '../hooks/usePageMeta';
 import './AboutPage.css';
 
 export default function AboutPage() {
+  usePageMeta('عن البساطة', 'البساطة ليست أن نعيش أقل، بل أن نفهم أكثر.');
   return (
     <div className="about-page fade-up">
       <header className="page-header">

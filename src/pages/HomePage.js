@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Sparkles, Compass } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 import ArticleCard from '../components/ArticleCard/ArticleCard';
 import Newsletter from '../components/Newsletter/Newsletter';
 import './HomePage.css';
 
 export default function HomePage() {
+  usePageMeta(null, null);
   const { publishedArticles, categories, loading } = useContent();
 
   if (loading) {

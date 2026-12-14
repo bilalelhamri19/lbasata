@@ -1,12 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 import ArticleCard from '../components/ArticleCard/ArticleCard';
 import './ArticlesPage.css';
 
 const PAGE_SIZE = 6;
 
 export default function ArticlesPage() {
+  usePageMeta('أرشيف المقالات', 'مجموعة مختارة من المقالات والتأملات في الوعي، علم النفس، وتطوير الذات.');
   const { publishedArticles, categories, loading } = useContent();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');

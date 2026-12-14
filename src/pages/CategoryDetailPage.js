@@ -2,11 +2,15 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 import ArticleCard from '../components/ArticleCard/ArticleCard';
 
 export default function CategoryDetailPage() {
   const { slug } = useParams();
   const { categories, publishedArticles, loading } = useContent();
+  const category = categories.find((c) => c.slug === slug);
+
+  usePageMeta(category?.name, category?.description);
 
   if (loading) {
     return (
@@ -15,8 +19,6 @@ export default function CategoryDetailPage() {
       </div>
     );
   }
-
-  const category = categories.find((c) => c.slug === slug);
 
   if (!category) {
     return (

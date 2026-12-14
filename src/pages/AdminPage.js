@@ -12,6 +12,7 @@ import {
   FolderPlus,
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 import './AdminPage.css';
 
 const EMPTY_FORM = {
@@ -28,6 +29,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminPage() {
+  usePageMeta('إدارة المحتوى', 'لوحة إدارة مقالات وتصنيفات مجلة البساطة');
   const {
     articles,
     categories,
