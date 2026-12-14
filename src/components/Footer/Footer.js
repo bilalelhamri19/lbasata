@@ -101,7 +101,6 @@ export default function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
           <p>© {currentYear} البساطة | AL BASATA. جميع الحقوق محفوظة.</p>
-          <Link to="/admin" className="footer__admin">إدارة المحتوى</Link>
         </div>
       </div>
     </footer>

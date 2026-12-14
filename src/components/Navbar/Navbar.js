@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import './Navbar.css';
 
 export default function Navbar() {
+  const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -70,9 +72,11 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <Link to="/admin" className="navbar__admin-link">
-            إدارة المحتوى
-          </Link>
+          {user && (
+            <Link to="/admin" className="navbar__admin-link">
+              إدارة المحتوى
+            </Link>
+          )}
           <button
             type="button"
             className="navbar__toggle"
@@ -100,9 +104,11 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <Link to="/admin" className="navbar__mobile-link navbar__mobile-admin">
-              إدارة المحتوى
-            </Link>
+            {user && (
+              <Link to="/admin" className="navbar__mobile-link navbar__mobile-admin">
+                إدارة المحتوى
+              </Link>
+            )}
           </nav>
         </div>
       )}
