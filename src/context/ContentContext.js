@@ -56,14 +56,18 @@ export function ContentProvider({ children }) {
 
         if (!active) return;
 
-        if (!catErr && catRows && catRows.length > 0) {
-          setCategories(catRows);
-          contentService.saveCategories(catRows);
+        if (!catErr && catRows) {
+          if (catRows.length > 0) {
+            setCategories(catRows);
+            contentService.saveCategories(catRows);
+          } else {
+            setCategories(contentService.getCategories());
+          }
         } else {
           setCategories(contentService.getCategories());
         }
 
-        if (!artErr && artRows && artRows.length > 0) {
+        if (!artErr && artRows) {
           const mapped = artRows.map(mapArticleFromDb);
           setArticles(mapped);
           contentService.saveArticles(mapped);
