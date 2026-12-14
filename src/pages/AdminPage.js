@@ -216,19 +216,6 @@ export default function AdminPage() {
                   </div>
 
                   <div className="admin-field">
-                    <label htmlFor="art-slug">الرابط المختصر (Slug)</label>
-                    <input
-                      id="art-slug"
-                      type="text"
-                      value={formData.slug}
-                      onChange={(e) =>
-                        setFormData({ ...formData, slug: e.target.value })
-                      }
-                      placeholder="مثال: art-of-silence"
-                    />
-                  </div>
-
-                  <div className="admin-field">
                     <label htmlFor="art-cat">التصنيف</label>
                     <select
                       id="art-cat"
