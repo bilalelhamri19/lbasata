@@ -43,7 +43,9 @@ export default function AdminPage() {
     toggleFeatured,
     addCategory,
     deleteCategory,
+    seedDefaultData,
   } = useContent();
+  const [seeding, setSeeding] = useState(false);
 
   const [activeTab, setActiveTab] = useState('articles'); // articles | categories
   const [editingId, setEditingId] = useState(null);
@@ -187,12 +189,26 @@ export default function AdminPage() {
           <div className="admin-section">
             <div className="admin-section__header">
               <h2>قائمة المقالات</h2>
-              {!showForm && (
-                <button type="button" className="btn-primary" onClick={openNewForm}>
-                  <Plus size={17} aria-hidden="true" />
-                  <span>مقال جديد</span>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={seeding}
+                  onClick={async () => {
+                    setSeeding(true);
+                    await seedDefaultData();
+                    setSeeding(false);
+                  }}
+                >
+                  {seeding ? 'جاري الاستيراد...' : 'استيراد المقالات الافتراضية (119)'}
                 </button>
-              )}
+                {!showForm && (
+                  <button type="button" className="btn-primary" onClick={openNewForm}>
+                    <Plus size={17} aria-hidden="true" />
+                    <span>مقال جديد</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             {showForm && (

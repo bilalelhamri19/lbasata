@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { contentService } from '../services/contentService';
+import { INITIAL_ARTICLES, INITIAL_CATEGORIES } from '../data/initialData';
 import { supabase } from '../services/supabaseClient';
 
 const ContentContext = createContext(null);
@@ -204,6 +205,14 @@ export function ContentProvider({ children }) {
     [categories, persistCategories]
   );
 
+  const seedDefaultData = useCallback(async () => {
+    await supabase.from('categories').upsert(INITIAL_CATEGORIES);
+    const dbArticles = INITIAL_ARTICLES.map(mapArticleToDb);
+    await supabase.from('articles').upsert(dbArticles);
+    persistCategories(INITIAL_CATEGORIES);
+    persistArticles(INITIAL_ARTICLES);
+  }, [persistArticles, persistCategories]);
+
   const publishedArticles = articles.filter((a) => a.published);
 
   const value = {
@@ -218,6 +227,7 @@ export function ContentProvider({ children }) {
     toggleFeatured,
     addCategory,
     deleteCategory,
+    seedDefaultData,
   };
 
   return (
