@@ -10,8 +10,10 @@ import {
   Upload,
   ArrowRight,
   FolderPlus,
+  LogOut,
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { useAuth } from '../context/AuthContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './AdminPage.css';
 
@@ -30,6 +32,7 @@ const EMPTY_FORM = {
 
 export default function AdminPage() {
   usePageMeta('إدارة المحتوى', 'لوحة إدارة مقالات وتصنيفات مجلة البساطة');
+  const { user, signOut } = useAuth();
   const {
     articles,
     categories,
@@ -133,10 +136,21 @@ export default function AdminPage() {
             <span className="en-label admin-topbar__eyebrow">CONTENT STUDIO</span>
             <h1 className="admin-topbar__title">إدارة محتوى البساطة</h1>
           </div>
-          <Link to="/" className="btn-secondary">
-            <ArrowRight size={16} aria-hidden="true" />
-            <span>العودة للمجلة</span>
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            {user?.email && (
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                {user.email}
+              </span>
+            )}
+            <Link to="/" className="btn-secondary">
+              <ArrowRight size={16} aria-hidden="true" />
+              <span>العودة للمجلة</span>
+            </Link>
+            <button type="button" className="btn-secondary" onClick={signOut}>
+              <LogOut size={16} aria-hidden="true" />
+              <span>تسجيل الخروج</span>
+            </button>
+          </div>
         </div>
       </div>
 
