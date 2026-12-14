@@ -399,7 +399,16 @@ export default function AdminPage() {
                     const cat = categories.find((c) => c.id === art.categoryId);
                     return (
                       <tr key={art.id}>
-                        <td className="admin-table__title">{art.title}</td>
+                        <td className="admin-table__title">
+                          <Link
+                            to={`/articles/${art.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ color: 'inherit', textDecoration: 'underline', textDecorationColor: 'var(--border-light)' }}
+                          >
+                            {art.title}
+                          </Link>
+                        </td>
                         <td>{cat ? cat.name : '—'}</td>
                         <td>{art.date}</td>
                         <td>
