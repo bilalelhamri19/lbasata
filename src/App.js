@@ -10,6 +10,7 @@ import CategoriesPage from './pages/CategoriesPage';
 import CategoryDetailPage from './pages/CategoryDetailPage';
 import AboutPage from './pages/AboutPage';
 import AdminPage from './pages/AdminPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function AppLayout() {
   const location = useLocation();
@@ -27,6 +28,7 @@ function AppLayout() {
           <Route path="/categories/:slug" element={<CategoryDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       {!isAdmin && <Footer />}
