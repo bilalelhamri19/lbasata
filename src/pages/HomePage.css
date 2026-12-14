@@ -58,7 +58,8 @@
   border-radius: var(--radius-sm);
   aspect-ratio: 4 / 5;
   background-color: var(--bg-secondary);
-  box-shadow: var(--shadow-subtle);
+  box-shadow: 14px 14px 0px var(--bg-secondary), var(--shadow-subtle);
+  border: 1px solid var(--border-light);
 }
 
 .hero__image {
@@ -91,7 +92,8 @@
   gap: 48px;
   align-items: center;
   background-color: var(--bg-secondary);
-  padding: 32px;
+  border: 1px solid var(--border-light);
+  padding: 36px;
   border-radius: var(--radius-sm);
 }
 
@@ -181,16 +183,18 @@
 .topic-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
+  border-top: 2px solid transparent;
   border-radius: var(--radius-sm);
-  padding: 26px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .topic-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
+  border-color: var(--border-light);
+  border-top-color: var(--accent);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
 }
 
