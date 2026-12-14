@@ -1,3 +1,5 @@
+import { GENERATED_ARTICLES } from './generatedArticles';
+
 export const INITIAL_CATEGORIES = [
   {
     id: 'cat-1',
@@ -399,4 +401,5 @@ export const INITIAL_ARTICLES = [
     featured: false,
     published: true,
   },
+  ...GENERATED_ARTICLES,
 ];
