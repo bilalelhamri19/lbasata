@@ -33,24 +33,14 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <Link to="/" className="navbar__brand" aria-label="البساطة - الرئيسية">
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 64 64"
-            fill="none"
-            aria-hidden="true"
+          <img
+            src="/logo.jpg"
+            alt="شعار البساطة"
+            width="36"
+            height="36"
+            style={{ borderRadius: '50%', objectFit: 'cover' }}
             className="navbar__logo"
-          >
-            <rect width="64" height="64" rx="8" fill="#25231F" />
-            <circle cx="32" cy="30" r="14" stroke="#A68A64" strokeWidth="2.5" />
-            <circle cx="32" cy="30" r="3.5" fill="#F8F6F1" />
-            <path
-              d="M16 48C22 44 42 44 48 48"
-              stroke="#A68A64"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+          />
           <span className="navbar__brand-ar">البساطة</span>
           <span className="navbar__brand-divider" aria-hidden="true">|</span>
           <span className="navbar__brand-en en-label">AL BASATA</span>

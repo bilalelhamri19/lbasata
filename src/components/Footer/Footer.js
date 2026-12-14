@@ -11,23 +11,13 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand-col">
           <Link to="/" className="footer__brand">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect width="64" height="64" rx="8" fill="#A68A64" fillOpacity="0.15" stroke="#A68A64" strokeWidth="2" />
-              <circle cx="32" cy="30" r="14" stroke="#A68A64" strokeWidth="2.5" />
-              <circle cx="32" cy="30" r="3.5" fill="#F8F6F1" />
-              <path
-                d="M16 48C22 44 42 44 48 48"
-                stroke="#A68A64"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <img
+              src="/logo.jpg"
+              alt="شعار البساطة"
+              width="38"
+              height="38"
+              style={{ borderRadius: '50%', objectFit: 'cover' }}
+            />
             <span className="footer__brand-ar">البساطة</span>
             <span className="footer__brand-en en-label">AL BASATA</span>
           </Link>
