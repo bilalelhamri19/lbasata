@@ -245,18 +245,6 @@ export default function AdminPage() {
                   </div>
 
                   <div className="admin-field">
-                    <label htmlFor="art-time">مدة القراءة</label>
-                    <input
-                      id="art-time"
-                      type="text"
-                      value={formData.readingTime}
-                      onChange={(e) =>
-                        setFormData({ ...formData, readingTime: e.target.value })
-                      }
-                    />
-                  </div>
-
-                  <div className="admin-field">
                     <label htmlFor="art-cover">رابط صورة الغلاف أو رفع صورة</label>
                     <div className="admin-upload-row">
                       <input

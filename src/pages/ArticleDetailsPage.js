@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Calendar,
-  Clock,
   User,
   Share2,
   Check,
@@ -119,10 +118,6 @@ export default function ArticleDetailsPage() {
             <span className="article-detail__meta-item">
               <Calendar size={15} aria-hidden="true" />
               <time dateTime={article.date}>{article.date}</time>
-            </span>
-            <span className="article-detail__meta-item">
-              <Clock size={15} aria-hidden="true" />
-              <span>{article.readingTime}</span>
             </span>
           </div>
         </div>

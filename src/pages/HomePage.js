@@ -110,8 +110,6 @@ export default function HomePage() {
                   <span>{featuredArticle.author}</span>
                   <span>•</span>
                   <time dateTime={featuredArticle.date}>{featuredArticle.date}</time>
-                  <span>•</span>
-                  <span>{featuredArticle.readingTime}</span>
                 </div>
                 <Link
                   to={`/articles/${featuredArticle.slug}`}

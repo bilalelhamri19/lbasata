@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Calendar } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import { useContent } from '../../context/ContentContext';
 import './ArticleCard.css';
 
@@ -36,10 +36,6 @@ export default function ArticleCard({ article, variant = 'default' }) {
           <span className="article-card__meta-item">
             <Calendar size={14} aria-hidden="true" />
             <time dateTime={article.date}>{article.date}</time>
-          </span>
-          <span className="article-card__meta-item">
-            <Clock size={14} aria-hidden="true" />
-            <span>{article.readingTime}</span>
           </span>
         </div>
       </div>
