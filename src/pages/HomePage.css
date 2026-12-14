@@ -335,4 +335,18 @@
   .asymmetric-grid__side {
     grid-template-columns: 1fr;
   }
+  .hero__image-frame {
+    aspect-ratio: 16 / 11;
+    box-shadow: 8px 8px 0px var(--bg-secondary), var(--shadow-subtle);
+    border-radius: 10px 10px 10px 36px;
+  }
+  .featured-card__title {
+    font-size: 1.35rem;
+  }
+  .quran-section {
+    padding: 64px 0;
+  }
+  .quote-section {
+    padding: 56px 0;
+  }
 }

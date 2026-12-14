@@ -194,6 +194,13 @@
 }
 
 @media (max-width: 680px) {
+  .article-detail__header {
+    padding: 36px 0 24px;
+  }
+  .article-detail__content {
+    font-size: 1.04rem;
+    line-height: 1.9;
+  }
   .article-nav {
     grid-template-columns: 1fr;
   }

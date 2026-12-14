@@ -37,7 +37,8 @@
 
 .admin-tabs {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   border-bottom: 1px solid var(--border-light);
   margin-bottom: 32px;
 }
@@ -269,5 +270,13 @@
   .admin-form__grid,
   .admin-cat-form {
     grid-template-columns: 1fr;
+  }
+  .admin-cat-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .admin-form {
+    padding: 18px;
   }
 }
