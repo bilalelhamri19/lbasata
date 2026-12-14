@@ -102,7 +102,7 @@ export default function AdminPage() {
       slug,
       coverImage:
         formData.coverImage.trim() ||
-        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80',
     };
 
     if (editingId) {
@@ -280,11 +280,30 @@ export default function AdminPage() {
                         <input
                           type="file"
                           accept="image/*"
-                          onChange={handleImageUpload}
+                          onChange={(e) => {
+                            handleImageUpload(e);
+                            e.target.value = '';
+                          }}
                           hidden
                         />
                       </label>
                     </div>
+                    {formData.coverImage && (
+                      <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <img
+                          src={formData.coverImage}
+                          alt="معاينة الغلاف"
+                          style={{ width: '80px', height: '50px', objectFit: 'cover', borderRadius: '2px', border: '1px solid var(--border-light)' }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, coverImage: '' })}
+                          style={{ fontSize: '0.82rem', color: '#a33b3b' }}
+                        >
+                          إزالة الصورة
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
