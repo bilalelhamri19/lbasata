@@ -1,8 +1,17 @@
 .article-card {
   display: flex;
   flex-direction: column;
-  background-color: transparent;
-  transition: transform var(--transition-smooth);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 16px;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
 }
 
 .article-card__image-wrap {

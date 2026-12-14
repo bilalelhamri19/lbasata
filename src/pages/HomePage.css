@@ -1,7 +1,8 @@
 /* Hero Section */
 .hero {
-  padding: 64px 0 88px;
+  padding: 72px 0 96px;
   border-bottom: 1px solid var(--border-light);
+  background: radial-gradient(circle at 15% 20%, rgba(166, 138, 100, 0.12), transparent 55%);
 }
 
 .hero__inner {
@@ -17,8 +18,12 @@
   gap: 10px;
   color: var(--accent);
   font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 14px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  border: 1px solid rgba(166, 138, 100, 0.45);
+  background-color: rgba(166, 138, 100, 0.08);
+  border-radius: 999px;
 }
 
 .hero__dot {
@@ -55,10 +60,10 @@
 
 .hero__image-frame {
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: 12px 12px 12px 64px;
   aspect-ratio: 4 / 5;
   background-color: var(--bg-secondary);
-  box-shadow: 14px 14px 0px var(--bg-secondary), var(--shadow-subtle);
+  box-shadow: 16px 16px 0px var(--bg-secondary), var(--shadow-hover);
   border: 1px solid var(--border-light);
 }
 
