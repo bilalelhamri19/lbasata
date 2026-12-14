@@ -102,7 +102,13 @@ export function ContentProvider({ children }) {
         id: `art-${Date.now()}`,
         date: articleData.date || new Date().toISOString().split('T')[0],
       };
-      persistArticles([newArticle, ...articles]);
+      const base = newArticle.featured
+        ? articles.map((a) => ({ ...a, featured: false }))
+        : articles;
+      persistArticles([newArticle, ...base]);
+      if (newArticle.featured) {
+        await supabase.from('articles').update({ featured: false }).neq('id', newArticle.id);
+      }
       await supabase.from('articles').insert(mapArticleToDb(newArticle));
       return newArticle;
     },
@@ -111,10 +117,14 @@ export function ContentProvider({ children }) {
 
   const updateArticle = useCallback(
     async (id, updatedFields) => {
-      const next = articles.map((art) =>
-        art.id === id ? { ...art, ...updatedFields } : art
-      );
+      const next = articles.map((art) => {
+        if (art.id === id) return { ...art, ...updatedFields };
+        return updatedFields.featured ? { ...art, featured: false } : art;
+      });
       persistArticles(next);
+      if (updatedFields.featured) {
+        await supabase.from('articles').update({ featured: false }).neq('id', id);
+      }
       const updated = next.find((a) => a.id === id);
       if (updated) {
         await supabase.from('articles').upsert(mapArticleToDb(updated));
