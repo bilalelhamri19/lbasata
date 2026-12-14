@@ -169,6 +169,13 @@ export default function AdminPage() {
           </button>
           <button
             type="button"
+            className={`admin-tab ${activeTab === 'favorites' ? 'admin-tab--active' : ''}`}
+            onClick={() => setActiveTab('favorites')}
+          >
+            المفضلة / المختارة ({articles.filter((a) => a.featured).length})
+          </button>
+          <button
+            type="button"
             className={`admin-tab ${activeTab === 'categories' ? 'admin-tab--active' : ''}`}
             onClick={() => setActiveTab('categories')}
           >
@@ -416,7 +423,10 @@ export default function AdminPage() {
                                 art.featured ? 'admin-icon-btn--active' : ''
                               }`}
                             >
-                              <Star size={16} />
+                              <Star
+                                size={16}
+                                fill={art.featured ? 'currentColor' : 'none'}
+                              />
                             </button>
                             <button
                               type="button"
@@ -450,6 +460,44 @@ export default function AdminPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+
+        {activeTab === 'favorites' && (
+          <div className="admin-section">
+            <div className="admin-section__header">
+              <h2>المقالات المفضلة / المختارة</h2>
+            </div>
+
+            {articles.filter((a) => a.featured).length > 0 ? (
+              <div className="admin-cat-list">
+                {articles
+                  .filter((a) => a.featured)
+                  .map((art) => (
+                    <div key={art.id} className="admin-cat-item">
+                      <div>
+                        <h3>{art.title}</h3>
+                        <p>{art.excerpt}</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="admin-icon-btn admin-icon-btn--active"
+                        title="إزالة من المفضلة"
+                        onClick={() => toggleFeatured(art.id)}
+                      >
+                        <Star size={18} fill="currentColor" />
+                      </button>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <div className="empty-state">
+                <p className="empty-state__title">لا توجد مقالات في المفضلة بعد</p>
+                <p className="empty-state__desc">
+                  اضغط على أيقونة النجمة بجانب أي مقال لإضافته إلى قائمة المفضلة.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
