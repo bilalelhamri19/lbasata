@@ -153,10 +153,14 @@ export function ContentProvider({ children }) {
       const target = articles.find((a) => a.id === id);
       if (!target) return;
       const nextFeatured = !target.featured;
-      const next = articles.map((art) =>
-        art.id === id ? { ...art, featured: nextFeatured } : art
-      );
+      const next = articles.map((art) => ({
+        ...art,
+        featured: art.id === id ? nextFeatured : nextFeatured ? false : art.featured,
+      }));
       persistArticles(next);
+      if (nextFeatured) {
+        await supabase.from('articles').update({ featured: false }).neq('id', id);
+      }
       await supabase
         .from('articles')
         .update({ featured: nextFeatured })
