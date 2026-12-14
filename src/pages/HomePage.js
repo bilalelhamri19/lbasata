@@ -167,6 +167,10 @@ export default function HomePage() {
                 استكشف الموضوعات التي تشكل جوهر رحلتنا
               </p>
             </div>
+            <Link to="/categories" className="section-link">
+              <span>جميع التصنيفات</span>
+              <ArrowLeft size={16} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="topics-grid">
